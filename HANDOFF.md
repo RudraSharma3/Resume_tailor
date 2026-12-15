@@ -38,7 +38,7 @@ Later requests, all done:
 
 **Open issue being worked on when this handoff was written:**
 
-- On Render, the first Gemini attempt showed **"Couldn't reach the Gemini API"** (a network-level failure). Diagnosis: the Gemini client used plain `urllib`, whose default CA path is empty on some hosted Pythons, so HTTPS failed. **Fix pushed in commit `9492267`**: `gemini.ssl_context()` now finds certificates like the Anthropic SDK does (SSL_CERT_FILE/DIR, then the OS trust store via `truststore`, then `certifi`). The same commit added an **Admin → "Test AI connection"** button and logs failed AI steps.
+- On Render, the first Gemini attempt showed **"Couldn't reach the Gemini API"** (a network-level failure). Diagnosis: the Gemini client used plain `urllib`, whose default CA path is empty on some hosted Pythons, so HTTPS failed. **Fix pushed in commit `8930e61`**: `gemini.ssl_context()` now finds certificates like the Anthropic SDK does (SSL_CERT_FILE/DIR, then the OS trust store via `truststore`, then `certifi`). The same commit added an **Admin → "Test AI connection"** button and logs failed AI steps.
 - **Not yet confirmed on Render.** Next step: owner redeploys, clicks *Test AI connection*, then runs an analysis. If it still fails, the error message now includes the underlying reason; also check Render → Logs for `AI step failed`.
 
 **Never tested against a live model** (no API key was available while building): the real quality of prompts/outputs from Claude and Gemini. The request formats are verified (Claude via the real SDK with a mock transport; Gemini via the official SDK's field names plus a real endpoint call). The first real runs may reveal prompt or output problems to fix.
@@ -193,7 +193,8 @@ Testing notes:
 
 ## 8. Commit history
 
-- `75c347a` Resume Tailor core: ATS scoring, honest iterative tailoring, LaTeX editing
-- `04a3dd0` Accounts with admin approval; free Render + Neon deployment
-- `578c268` Free Google Gemini provider
-- `9492267` Gemini HTTPS fix on hosted Python; admin "Test AI connection"
+- `fd8af31` Resume Tailor core: ATS scoring, honest iterative tailoring, LaTeX editing
+- `cdbef8f` Accounts with admin approval; free Render + Neon deployment
+- `b3d833b` Free Google Gemini provider
+- `8930e61` Gemini HTTPS fix on hosted Python; admin "Test AI connection"
+- `a43bfd2` HANDOFF.md, CLAUDE.md, PROMPT.md for continuing in a new session
