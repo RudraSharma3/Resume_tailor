@@ -1,5 +1,7 @@
 # Resume Tailor
 
+> Continuing this project in a new Claude session? See **[PROMPT.md](PROMPT.md)** and **[HANDOFF.md](HANDOFF.md)**.
+
 A local web app that tailors your resume to a job description **without inventing anything**, shows the ATS score after every iteration, and writes the result back into your Overleaf `.tex`.
 
 ## What it does
